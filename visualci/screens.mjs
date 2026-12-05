@@ -1,7 +1,7 @@
 // Screenshots of Redmine's main screens for VisualCI (fork only).
 // Redmine runs on its own test fixtures (the eCookbook project); we sign in as the fixtures' admin.
 import { chromium } from "playwright";
-import { mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync } from "node:fs";
 
 const base = process.env.REDMINE_URL ?? "http://127.0.0.1:3000";
 const out = process.argv[2] ?? "visualci-out";
@@ -39,6 +39,8 @@ for (const size of sizes) {
     const dir = `${out}/screenshots/${name}`;
     mkdirSync(dir, { recursive: true });
     await page.screenshot({ path: `${dir}/${size.width}-light.png` });
+    // Redmine has no dark theme; visualci-gallery 0.2.x needs both themes, so the same shot stands for dark too.
+    copyFileSync(`${dir}/${size.width}-light.png`, `${dir}/${size.width}-dark.png`);
     console.log(`${name} ${size.width}`);
   }
   await context.close();
