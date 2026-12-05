@@ -24,11 +24,16 @@ jobs:
       - name: Load Redmine's test fixtures and start it
         env:
           RAILS_ENV: development
+          # A fixed clock: the fixtures' dates are relative to now, so this keeps every screenshot the same between runs.
+          FAKETIME: '@2026-12-01 09:00:00'
+          FAKETIME_DONT_RESET: '1'
+          TZ: UTC
         run: |
+          sudo apt-get install --yes --quiet faketime
           bin/rails generate_secret_token
           bin/rails db:migrate
-          bin/rails db:fixtures:load
-          bin/rails server -p 3000 -d
+          LD_PRELOAD=/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1 bin/rails db:fixtures:load
+          LD_PRELOAD=/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1 bin/rails server -p 3000 -d
           for i in $(seq 60); do curl -sf http://127.0.0.1:3000/login >/dev/null && break; sleep 2; done
       - uses: actions/setup-node@v4
         with:
