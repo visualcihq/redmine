@@ -1,0 +1,45 @@
+name: VisualCI
+on:
+  push:
+    branches: [master]
+  pull_request:
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Use SQLite for the development database
+        run: |
+          cat > config/database.yml <<YML
+          development:
+            adapter: sqlite3
+            database: db/development.sqlite3
+          YML
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - name: Load Redmine's test fixtures and start it
+        env:
+          RAILS_ENV: development
+        run: |
+          bin/rails generate_secret_token
+          bin/rails db:migrate
+          bin/rails db:fixtures:load
+          bin/rails server -p 3000 -d
+          for i in $(seq 60); do curl -sf http://127.0.0.1:3000/login >/dev/null && break; sleep 2; done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Take screenshots
+        working-directory: visualci
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node screens.mjs ../visualci-out
+      - uses: DocSpring/visualci/clients/github-action@v0.2.29
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: visualci-out
