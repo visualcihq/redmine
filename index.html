@@ -27,24 +27,25 @@
   <script src="https://cdn.jsdelivr.net/npm/visualci-gallery@0.2.1/dist/gallery.iife.js"></script>
   <script>
     VisualCIGallery.mount(document.getElementById("screenshots"), {
+      title: null,
       manifest: "https://app.visualci.com/g/visualci-com/redmine.json",
       themeSwitch: false,
       screens: {
-        "home": { title: "Home" },
-        "projects": { title: "Projects" },
-        "project-overview": { title: "Project overview" },
-        "issues": { title: "Issues" },
-        "issue": { title: "An issue" },
-        "new-issue": { title: "New issue" },
-        "gantt": { title: "Gantt chart" },
-        "calendar": { title: "Calendar" },
-        "roadmap": { title: "Roadmap" },
-        "wiki": { title: "Wiki" },
-        "activity": { title: "Activity" },
-        "my-page": { title: "My page" },
-        "administration": { title: "Administration" }
+        "screenshots/home": { title: "Home" },
+        "screenshots/projects": { title: "Projects" },
+        "screenshots/project-overview": { title: "Project overview" },
+        "screenshots/issues": { title: "Issues" },
+        "screenshots/issue": { title: "An issue" },
+        "screenshots/new-issue": { title: "New issue" },
+        "screenshots/gantt": { title: "Gantt chart" },
+        "screenshots/calendar": { title: "Calendar" },
+        "screenshots/roadmap": { title: "Roadmap" },
+        "screenshots/wiki": { title: "Wiki" },
+        "screenshots/activity": { title: "Activity" },
+        "screenshots/my-page": { title: "My page" },
+        "screenshots/administration": { title: "Administration" }
       },
-      order: ["issues", "issue", "new-issue", "gantt", "calendar", "roadmap", "project-overview", "wiki", "activity", "my-page", "projects", "home", "administration"]
+      order: ["screenshots/issues", "screenshots/issue", "screenshots/new-issue", "screenshots/gantt", "screenshots/calendar", "screenshots/roadmap", "screenshots/project-overview", "screenshots/wiki", "screenshots/activity", "screenshots/my-page", "screenshots/projects", "screenshots/home", "screenshots/administration"]
     });
   </script>
 </body>
