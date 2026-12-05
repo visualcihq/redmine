@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redmine screenshots</title>
+  <meta name="description" content="Redmine's main screens, taken from the latest commit by VisualCI.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/visualci-gallery@0.2.1/dist/gallery.css">
+  <style>
+    :root { --vg-accent: #2a5685; --vg-font: -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+    body { margin: 0; font-family: var(--vg-font); color: #333; background: #fff; }
+    header { background: #3e5b76; color: #fff; padding: 20px 24px; }
+    header h1 { margin: 0; font-size: 24px; font-weight: 600; }
+    header p { margin: 6px 0 0; opacity: .85; font-size: 14px; }
+    main { max-width: 1200px; margin: 0 auto; padding: 16px 24px 48px; }
+    footer { text-align: center; font-size: 13px; color: #666; padding: 24px; }
+    a { color: #169; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Redmine</h1>
+    <p>Screenshots of Redmine's main screens, taken in CI from the latest commit and updated automatically.</p>
+  </header>
+  <main><div id="screenshots"></div></main>
+  <footer>A demo by <a href="https://visualci.com/">VisualCI</a>, from a fork of <a href="https://github.com/redmine/redmine">redmine/redmine</a>, using Redmine's own test data.</footer>
+  <script src="https://cdn.jsdelivr.net/npm/visualci-gallery@0.2.1/dist/gallery.iife.js"></script>
+  <script>
+    VisualCIGallery.mount(document.getElementById("screenshots"), {
+      manifest: "https://app.visualci.com/g/visualci-com/redmine.json",
+      screens: {
+        "home": { title: "Home" },
+        "projects": { title: "Projects" },
+        "project-overview": { title: "Project overview" },
+        "issues": { title: "Issues" },
+        "issue": { title: "An issue" },
+        "new-issue": { title: "New issue" },
+        "gantt": { title: "Gantt chart" },
+        "calendar": { title: "Calendar" },
+        "roadmap": { title: "Roadmap" },
+        "wiki": { title: "Wiki" },
+        "activity": { title: "Activity" },
+        "my-page": { title: "My page" },
+        "administration": { title: "Administration" }
+      },
+      order: ["issues", "issue", "new-issue", "gantt", "calendar", "roadmap", "project-overview", "wiki", "activity", "my-page", "projects", "home", "administration"]
+    });
+  </script>
+</body>
+</html>
